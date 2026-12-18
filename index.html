@@ -204,7 +204,7 @@
 
   <footer>
     Métricas de meses passados marcadas com <span class="tag" style="position:static">reconstruído</span> são recalculadas pelas
-    datas de entrada e saída dos clientes na Growth. O MRR inclui clientes em onboarding (novo cliente, briefing, estratégia e kickoff)
+    datas de entrada e saída dos clientes na Growth. O MRR inclui clientes em onboarding (novo cliente, briefing, alma da marca, campanha estratégica e kickoff)
     desde o dia em que entraram na Growth; NRR, churn %, ticket, LTV e TMP seguem só pela carteira em execução — os demais valores vêm dos mesmos campos que alimentam o dashboard do ClickUp.
   </footer>
 </main>
@@ -293,10 +293,10 @@ const CF = {
 };
 
 const ATIVOS_STATUS = ['execução','execucao','atrasado','encerramento'];   // régua final do MRR (31/08/26, Bruno): execução + atrasado + encerramento
-// MRR com onboarding (24/11/26, André): novo cliente, briefing, estratégia e kickoff entram no MRR EXIBIDO, contando a partir do dia
+// MRR com onboarding (24/11/26, André): novo cliente, briefing, alma da marca, campanha estratégica e kickoff entram no MRR EXIBIDO, contando a partir do dia
 // em que o card entrou na Growth (data de criação do card). Só o card MRR e o gráfico dele mudam: Clientes Ativos, Ticket Médio, LTV,
 // TMP e o "MRR início do mês" (base do NRR e do churn %) seguem pela régua de execução (ATIVOS_STATUS / Data entrada execução).
-const ONBOARDING_STATUS = ['novo cliente','novocliente','briefing','estrategia','kickoff','kick off','kick-off'];
+const ONBOARDING_STATUS = ['novo cliente','novocliente','briefing','alma da marca','almadamarca','estrategia','campanha estrategica','campanhaestrategica','kickoff','kick off','kick-off'];
 
 /* ---------------- helpers ---------------- */
 const $ = (s) => document.querySelector(s);
