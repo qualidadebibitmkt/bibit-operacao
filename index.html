@@ -490,7 +490,10 @@ function parseTudo(raw){
   const hoje0 = new Date(); hoje0.setHours(0, 0, 0, 0);
   const atrasadas = (raw.atrasadas || []).filter(t => {
     const tipo = t.status && t.status.type;
-    return t.list && t.list.id !== LISTA.vendas && tipo !== 'done' && tipo !== 'closed' && t.due_date;
+    // etiqueta "fora da produtividade" (André, 17/11/26 e 28/12/26): atraso que não foi da equipe sai da conta,
+    // igual ao cenário "Produtividade Diária" e ao painel de Health Score
+    const foraProd = (t.tags || []).some(g => String(g && g.name || '').trim().toLowerCase() === 'fora da produtividade');
+    return t.list && t.list.id !== LISTA.vendas && tipo !== 'done' && tipo !== 'closed' && t.due_date && !foraProd;
   }).map(t => {
     const due = Number(t.due_date), d = new Date(due);
     return { nome: t.name, lista: t.list && t.list.name || '—', status: t.status && t.status.status || '—',
@@ -1000,7 +1003,7 @@ function detalheDados(){
     return { cols:['Tarefa','Lista','Responsável','Status','Vencimento','Dias'],
       rows: at.map(a => [a.nome, a.lista, a.quem, a.status, dataBR(a.due), fmtInt(a.dias)]),
       resumo: at.length + (at.length === 1 ? ' tarefa aberta e vencida' : ' tarefas abertas e vencidas') +
-        ' · spaces da operação desde 01/07/26 · Cross-Sell fora · mesma régua da Produtividade Diária' };
+        ' · spaces da operação desde 01/07/26 · Cross-Sell e etiqueta "fora da produtividade" fora · mesma régua da Produtividade Diária' };
   }
 
   if (id === 'nps' || id === 'csat') {
